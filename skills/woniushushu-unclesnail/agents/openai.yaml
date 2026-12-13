@@ -1,0 +1,7 @@
+interface:
+  display_name: "UncleSnail · 码上开拍"
+  short_description: "用代码拍摄和剪辑可修改的影片，保留分镜、脚本和可再渲染的工程"
+  default_prompt: "$woniushushu-unclesnail 用自带的《光的结》做 10 秒动画，主色橙红，绕行数 5。给我能双击打开的 HTML 和源码。能导出就附上 MP4，缺工具先告诉我。"
+  icon_small: "./assets/woniushushu.svg"
+  icon_large: "./assets/woniushushu.svg"
+  brand_color: "#DA332D"

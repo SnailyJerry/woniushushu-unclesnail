@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0c0e"><title>码上开拍 · 蜗牛叔叔 UncleSnail</title>
+<meta name="description" content="让 AI 用代码拍电影。看九支 10 秒原创样片，亲手改一次镜头，带走能继续修改的工程。">
+<link rel="icon" href="woniushushu.svg" type="image/svg+xml">
+<link rel="preload" href="media/rush.jpg" as="image">
+<link rel="stylesheet" href="studio.css">
+<meta property="og:image" content="https://snailyjerry.github.io/woniushushu-unclesnail/media/showcase.jpg"><meta property="og:title" content="码上开拍 · 蜗牛叔叔 UncleSnail"><meta property="og:description" content="九支代码生成的短片。看样片，改出自己的版本。"><link rel="canonical" href="https://snailyjerry.github.io/woniushushu-unclesnail/"></head><body>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3.9Q6 2.1 7.7 3L21 11Q22.4 12 21 13L7.7 21Q6 21.9 6 20Z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="4.6" stroke-linecap="square" d="M7 5v14M17 5v14"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M6 18 18 6m-11 0h11v11"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q6 7 0 14"/></symbol>
+<symbol id="i-quiet" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="i-open" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></symbol>
+</svg>
+<main>
+<section class="cinema" id="films">
+<div class="stage" data-name="rush">
+ <video id="show" playsinline muted loop preload="metadata" poster="media/rush.jpg" src="media/rush.mp4" aria-label="霓虹出逃"></video>
+ <div class="veil"></div>
+ <header class="wrap">
+ <a href="#films" class="identity"><span class="face"><img src="woniushushu.svg" width="80" height="80" alt="蜗牛叔叔"></span><span><strong>码上开拍</strong><small>UncleSnail</small></span></a>
+ <nav><a href="#films">样片展厅</a><a href="#change">试改一版</a><a href="#start">安装与使用</a></nav>
+ <a class="button light compact" download href="downloads/woniushushu-unclesnail.zip"><svg><use href="#i-down"/></svg>下载 Skill</a>
+ </header>
+ <div class="intro wrap">
+  <div class="eyebrow"><i></i>蜗牛叔叔出品 <span>/</span> 视频创作 Skill</div>
+  <h1>让 AI 用代码<br>拍电影<span class="stop">。</span></h1>
+  <p>从分镜、动画到配乐，交付视频和可修改的源码。<br class="wide">本地渲染，全程无需视频生成模型。</p>
+  <div class="actions"><button class="button primary" id="trailer"><svg><use href="#i-play"/></svg>看宣传片 <span>00:24</span></button><a href="#start" class="more">安装与使用 <svg><use href="#i-arrow"/></svg></a></div>
+ </div>
+ <div class="wrap playerBar">
+  <div id="track"><span class="dot"></span><span class="mono" id="current">01 / 09</span><b id="filmname">霓虹出逃</b></div>
+  <div class="tools">
+   <button id="play" aria-label="暂停"><svg><use href="#i-pause"/></svg></button>
+   <span class="mono" id="time">00:00</span><input type="range" aria-label="样片进度" id="scrub" min="0" max="10" value="0" step="0.01">
+   <span class="mono">00:10</span><button id="volume" aria-label="开启声音"><svg><use href="#i-quiet"/></svg></button>
+   <button class="openFilm" aria-label="单独播放当前样片"><svg><use href="#i-open"/></svg></button>
+  </div>
+ </div>
+</div>
+<div class="wrap gallery">
+ <div id="rail" aria-label="九支原创样片"></div>
+ <div class="caption"><p id="note" aria-live="polite">跟着跑车冲出隧道，迎面撞上日落。</p>
+ <div><button id="marathon"><svg><use href="#i-play"/></svg>连播 9 支</button><button class="openFilm"><svg><use href="#i-open"/></svg>看原片</button><a id="getFilm" download href="media/rush.mp4">下载 MP4<svg><use href="#i-down"/></svg></a></div></div>
+</div>
+</section>
+<section id="change" class="workbench"><div class="wrap">
+ <div class="sectionLabel"><i></i>动手试试<span>01 / 02</span></div>
+ <div class="split">
+  <div><h2>只改机身颜色，<br>留住这个镜头<span class="stop">。</span></h2>
+  <p class="bodycopy">同一个三维模型，同一条摄影机轨迹。切换两支预先渲染的片子，看看机身和反射的变化。</p>
+  <div class="palette" aria-label="相机机身颜色"><button data-color="camera" aria-pressed="true"><i></i>橘子汽水</button><button data-color="mint" aria-pressed="false"><i></i>薄荷海盐</button></div>
+  <div class="code"><span>body_color</span> = <b id="hex">"#F55012"</b></div></div>
+  <div><div class="product"><video poster="media/camera.jpg" id="orange" loop muted playsinline preload="none" src="media/camera.mp4"></video><video poster="media/mint.jpg" id="mint" muted loop playsinline preload="none" src="media/mint.mp4"></video><button id="comparePlay" aria-label="暂停对比"><svg><use href="#i-pause"/></svg></button><div id="frameN">F 000 / 240</div></div>
+  <div class="sub"><span>Blender · Python</span><a href="media/camera.mp4" download id="variant">下载这一版 <svg><use href="#i-down"/></svg></a></div></div>
+ </div>
+ <div class="try"><div class="miniknot"></div><div><strong>让光轨多绕一圈。</strong><p>拖动参数，实时看变化，还能保存带源码的 HTML 动画。</p></div><button id="playLab" class="button black">打开动画实验室 <svg><use href="#i-next"/></svg></button></div>
+</div></section>
+<section id="start"><div class="wrap">
+ <div class="sectionLabel"><i></i>开始使用<span>02 / 02</span></div>
+ <div class="install">
+ <div><h2>拍出你的<br>第一支片子<span class="stop">。</span></h2><p class="bodycopy">在 Codex 里说出你想拍什么。安装后就能试用内置的《光的结》，或直接带上自己的素材开拍。</p>
+ <div class="downloads"><a class="button primary" href="downloads/woniushushu-unclesnail.zip" download><svg><use href="#i-down"/></svg>下载 Skill</a><a class="more" download href="downloads/UncleSnail-studio.zip">样片源码包<svg><use href="#i-down"/></svg></a></div>
+ <div class="guideLinks"><a class="textlink" href="guide.html" target="_blank" rel="noopener">开拍指南 · 预览效果与复制提示词 <svg><use href="#i-next"/></svg></a>
+ <a class="textlink" href="first-film.html" target="_blank" rel="noopener">不装工具，先试浏览器版 <svg><use href="#i-next"/></svg></a></div>
+ </div>
+ <ol class="how"><li><h3>解压，把文件夹交给 Codex</h3><p>将包含 <code>SKILL.md</code> 的 <code>woniushushu-unclesnail</code> 文件夹拖进对话，或给出路径。发送安装指令。已装好可直接看第 2 步。</p>
+ <button class="copy" data-copy="installPrompt"><span>复制安装指令</span><svg><use href="#i-copy"/></svg></button>
+ <details><summary>查看安装指令和手动安装方法</summary><p id="installPrompt">请检查我提供的 woniushushu-unclesnail 文件夹。确认有 SKILL.md 和配套文件后，完整安装到当前用户的 ~/.agents/skills/woniushushu-unclesnail。遇到已有不同版本时保留原文件。核对安装路径，给我第一条可复制的试拍指令。</p><p>手动安装时，把整个文件夹放入 <code>~/.agents/skills/</code>。只给一个项目用，放进该项目的 <code>.agents/skills/</code>。也可以在解压后的 Skill 根目录运行 <code>python3 scripts/install.py</code>。Windows 可用 <code>py scripts/install.py</code>。<a href="https://learn.chatgpt.com/docs/build-skills" target="_blank" rel="noopener">官方说明 ↗</a></p></details></li>
+ <li><h3>打开作品目录，新建对话</h3><p>在 Codex 里粘贴整句并发送。收到 <code>index.html</code> 后双击打开，试着拖动滑块。</p>
+ <p class="prompt" id="firstPrompt">$woniushushu-unclesnail 用自带的《光的结》做 10 秒动画，主色橙红，绕行数 5。给我能双击打开的 HTML 和源码。能导出就附上 MP4，缺工具先告诉我。</p>
+ <button class="copy" data-copy="firstPrompt"><span>复制第一条提示词</span><svg><use href="#i-copy"/></svg></button>
+ <details><summary>没有找到 Skill？</summary><p>在 Codex CLI 或 IDE 输入 <code>$</code> 搜索 <code>woniushushu-unclesnail</code>。找不到时检查目录里是否多套了一层同名文件夹。项目内安装要在对应项目中使用。必要时重启 Codex。解压包里的 <code>00-开始使用.html</code> 可离线查阅。</p></details></li>
+ <li><h3>回到原对话，再改一版</h3><p class="prompt" id="editPrompt">保留第一版。颜色、绕行数和 10 秒时长不变，只把速度调到 0.5 倍。另存为第二版，给我两个版本的预览链接。</p>
+ <button class="copy" data-copy="editPrompt"><span>复制修改要求</span><svg><use href="#i-copy"/></svg></button>
+ <details><summary>怎么导出 MP4 或修改展厅样片？</summary><p>试拍的 HTML 可离线预览。导出 10 秒无声 MP4 需 Node.js 18 以上、@napi-rs/canvas 和 FFmpeg。想给《苹果隧道》改色，请另下「样片源码包」，解压后把工程交给 Codex。三维场景需要 Blender。<a href="guide.html#own" target="_blank" rel="noopener">复制绘本、产品和改片示例 ↗</a></p></details></li></ol>
+ </div>
+</div></section>
+</main>
+<footer><div class="wrap"><a class="identity" href="#films"><span class="face"><img alt="蜗牛叔叔" src="woniushushu.svg" width="80" height="80"></span><span><strong>码上开拍</strong><small>UncleSnail</small></span></a><a class="more" href="https://github.com/SnailyJerry/woniushushu-unclesnail">GitHub ↗</a><a class="more" href="NOTICE.md">许可范围</a><a class="more" href="#films">回到顶部 ↑</a></div></footer>
+<dialog id="viewer"><div class="dlgTop"><b id="dlgTitle"></b><div><button id="advance" hidden>下一支 <svg><use href="#i-arrow"/></svg></button><a id="dlgDown" download>下载 <svg><use href="#i-down"/></svg></a><button id="close" aria-label="关闭"><svg><use href="#i-close"/></svg></button></div></div><div id="screen"></div></dialog>
+<div class="toast" role="status"></div>
+<script src="site.js"></script></body></html>

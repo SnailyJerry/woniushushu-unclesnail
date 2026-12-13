@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>光的结 · 蜗牛叔叔 · 码上开拍</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090d1c;color:#fff;font:15px/1.6 system-ui,sans-serif}main{max-width:1060px;padding:25px 30px 34px;margin:auto}header,footer,.controls,label{display:flex;align-items:center;justify-content:space-between;gap:18px}header{margin-bottom:20px;font-weight:700}header span,.val,.mono{font:12px ui-monospace,monospace;color:#b7c7ee}.canvas{border:1px solid #ffffff25;overflow:hidden;position:relative;border-radius:16px;background:#050919}canvas{display:block;width:100%;aspect-ratio:16/9}button{background:#ffffff11;color:white;border:1px solid #ffffff40;cursor:pointer;font:inherit;font-weight:550;border-radius:32px;padding:9px 20px;white-space:nowrap}button:hover{background:#ffffff29}button:focus-visible{outline:2px solid #fff}button.primary{background:white;color:#171c32}label{flex-direction:column;align-items:stretch;gap:10px;flex:1;min-width:100px}label span{display:flex;justify-content:space-between}input{accent-color:#ff6e54;width:100%;margin:0}footer{margin-top:30px}p{margin:0;color:#b0b7d1;font-size:13px}#pause{position:absolute;bottom:16px;left:17px;min-width:78px;background:#080b16b0}.controls{gap:32px;margin:24px 0}#tl{position:absolute;bottom:0;height:3px;background:#f65e43;width:0}.embed main{padding:0}.embed header,.embed footer p,.embed .desc{display:none}.embed .canvas{border-radius:0}.embed .controls,.embed footer{margin:18px 22px}.embed footer{justify-content:end}.embed button{font-size:14px}@media(max-width:650px){main{padding:18px 14px}.controls{flex-direction:column;gap:17px;align-items:stretch}footer{flex-wrap:wrap}label{gap:4px}button{padding:7px 14px}.embed .controls{margin:14px 18px}header span{font-size:10px}}
+</style>
+<main>
+<header>蜗牛叔叔 · 码上开拍<span>UncleSnail / 01</span></header>
+<div class="canvas"><canvas width="1152" height="648" aria-label="旋转的彩色空间曲线"></canvas><button id="pause">暂停</button><div id="tl"></div></div>
+<div class="controls">
+<label><span>绕行数 <output id="lo" class="val"></output></span><input id="loops" min="2" max="9" step="1" type="range" value="3"></label>
+<label><span>色相 <output id="co" class="val"></output></span><input id="hue" min="0" max="360" type="range" value="188"></label>
+<label><span>速度 <output id="so" class="val"></output></span><input id="speed" min="0.25" max="2" step="0.25" type="range" value="1"></label>
+</div>
+<footer><p>保存后，双击新文件即可离线播放。文件包含动画源码。</p><button id="reset">重置</button><button class="primary" id="save">保存我的动画 ↓</button></footer>
+</main>
+<script>
+/*__KNOT__*/
+</script>
+<script>
+const $=x=>document.querySelector(x),cv=$('canvas'),ct=cv.getContext('2d'),fields=['loops','hue','speed'];
+if(window.top!==window)document.documentElement.classList.add('embed');
+let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,visible=true,elapsed=0,last=performance.now();
+function sync(){
+ $('#lo').value=$('#loops').value;$('#co').value=$('#hue').value+'°';$('#so').value=$('#speed').value+'×';
+ $('#pause').textContent=playing?'暂停':'播放';$('#tl').style.width=(elapsed%10*10)+'%';
+ draw(ct,elapsed%10,cv.width,cv.height,{loops:+$('#loops').value,hue:+$('#hue').value});
+}
+fields.forEach(k=>$('#'+k).oninput=sync);
+$('#pause').onclick=()=>{playing=!playing;sync()};
+$('#reset').onclick=()=>{fields.forEach((k,i)=>$('#'+k).value=[3,188,1][i]);elapsed=0;sync()};
+$('#save').onclick=()=>{
+ let copy=document.documentElement.cloneNode(true);
+ copy.classList.remove('embed');fields.forEach(k=>copy.querySelector('#'+k).setAttribute('value',$('#'+k).value));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>',copy.outerHTML],{type:'text/html;charset=utf-8'}));
+ a.download='UncleSnail-'+$('#loops').value+'-'+$('#hue').value+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+};
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting}).observe(cv);
+function anim(now){if(visible&&playing&&!document.hidden&&now-last>32){elapsed+=Math.min(.125,(now-last)/1e3)*Number($('#speed').value);sync();last=now}requestAnimationFrame(anim)}
+sync();requestAnimationFrame(anim);
+</script></html>

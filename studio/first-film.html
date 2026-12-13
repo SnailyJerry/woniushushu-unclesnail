@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>光的结 · 蜗牛叔叔 · 码上开拍</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090d1c;color:#fff;font:15px/1.6 system-ui,sans-serif}main{max-width:1060px;padding:25px 30px 34px;margin:auto}header,footer,.controls,label{display:flex;align-items:center;justify-content:space-between;gap:18px}header{margin-bottom:20px;font-weight:700}header span,.val,.mono{font:12px ui-monospace,monospace;color:#b7c7ee}.canvas{border:1px solid #ffffff25;overflow:hidden;position:relative;border-radius:16px;background:#050919}canvas{display:block;width:100%;aspect-ratio:16/9}button{background:#ffffff11;color:white;border:1px solid #ffffff40;cursor:pointer;font:inherit;font-weight:550;border-radius:32px;padding:9px 20px;white-space:nowrap}button:hover{background:#ffffff29}button:focus-visible{outline:2px solid #fff}button.primary{background:white;color:#171c32}label{flex-direction:column;align-items:stretch;gap:10px;flex:1;min-width:100px}label span{display:flex;justify-content:space-between}input{accent-color:#ff6e54;width:100%;margin:0}footer{margin-top:30px}p{margin:0;color:#b0b7d1;font-size:13px}#pause{position:absolute;bottom:16px;left:17px;min-width:78px;background:#080b16b0}.controls{gap:32px;margin:24px 0}#tl{position:absolute;bottom:0;height:3px;background:#f65e43;width:0}.embed main{padding:0}.embed header,.embed footer p,.embed .desc{display:none}.embed .canvas{border-radius:0}.embed .controls,.embed footer{margin:18px 22px}.embed footer{justify-content:end}.embed button{font-size:14px}@media(max-width:650px){main{padding:18px 14px}.controls{flex-direction:column;gap:17px;align-items:stretch}footer{flex-wrap:wrap}label{gap:4px}button{padding:7px 14px}.embed .controls{margin:14px 18px}header span{font-size:10px}}
+</style>
+<main>
+<header>蜗牛叔叔 · 码上开拍<span>UncleSnail / 01</span></header>
+<div class="canvas"><canvas width="1152" height="648" aria-label="旋转的彩色空间曲线"></canvas><button id="pause">暂停</button><div id="tl"></div></div>
+<div class="controls">
+<label><span>绕行数 <output id="lo" class="val"></output></span><input id="loops" min="2" max="9" step="1" type="range" value="3"></label>
+<label><span>色相 <output id="co" class="val"></output></span><input id="hue" min="0" max="360" type="range" value="188"></label>
+<label><span>速度 <output id="so" class="val"></output></span><input id="speed" min="0.25" max="2" step="0.25" type="range" value="1"></label>
+</div>
+<footer><p>保存后，双击新文件即可离线播放。文件包含动画源码。</p><button id="reset">重置</button><button class="primary" id="save">保存我的动画 ↓</button></footer>
+</main>
+<script>
+// 3D ribbon study. Each strand is sampled at its own depth before projection.
+function draw(ctx,t,width,height,opt={}){
+ const tau=2*Math.PI, {cos:C,sin:S}=Math, loops=opt.loops??3,hue=opt.hue??188, u=t*tau/10;
+ ctx.save();ctx.scale(width/1920,height/1080);ctx.fillStyle='#050919';ctx.fillRect(0,0,1920,1080)
+ let h=ctx.createRadialGradient(1080,505,40,960,540,984)
+ h.addColorStop(0,'#12233f');h.addColorStop(.62,'#080d21');h.addColorStop(1,'#030614');ctx.fillStyle=h;ctx.fillRect(0,0,1920,1080)
+ const stars=(n)=>Math.abs(S(n*2341.28)*341)%1;
+ for(let i=0;i<690;i++){let v=stars(i+1);ctx.fillStyle='rgba(190,228,255,'+(.08+v*.38)+')';ctx.fillRect(1920*stars(327+i)+9*S(u+i),1080*stars(1478+i)+6*C(u+i),v*2,v*2)}
+ let pnts=[],a=u+.29,b=.32+S(u)*.73, sa=S(a),ca=C(a),sb=S(b),cb=C(b);
+ const count=330, rows=80, w=width/1920;
+ for(let j=0;j<rows;j++){
+  let r=tau*j/rows, row=[];
+  for(let i=0;i<=count;i++){
+   let l=i/count*tau,m=l*loops+u, phi=r+2*l+u*2, h=43+22*C(3*l-u+r*.0)+17*S(m+u);
+   let R=299+105*C(m)+h*C(phi),x=R*C(2*l),y=R*S(2*l),z=118*S(m)+h*S(phi);
+   let tx=x*ca-y*sa, ty=x*sa+y*ca, Z=ty*sb+z*cb, Y=ty*cb-z*sb;
+   let zoom=1.013*1790/(1820-Z);row.push([960+tx*zoom*1.14,542+Y*zoom,Z])
+  }
+  pnts.push(row)
+ }
+ // Strand segments are depth sorted. Short curved strokes share endpoints.
+ let chunks=[];for(let j=0;j<rows;j++)for(let k=0;k<count;k+=11)chunks.push([pnts[j][k+5][2],j,k]);
+ chunks.sort((a,b)=>a[0]-b[0]);ctx.globalCompositeOperation='lighter';
+ for(let [z,j,k] of chunks){
+  let row=pnts[j], f=j/rows, l=tau*(k+5)/count, wt=Math.pow((1+C(tau*f*2+l*4-u*2))*.5,4);
+  let c=hue+76*S(l+u+f*.42)+32*C(3*l-f*.62)-10,dep=Math.max(.068, .48+z*.0011);
+  let lum=(41+wt*26), color='hsla('+c+',95%,'+lum+'%,';
+  ctx.beginPath();ctx.moveTo(row[k][0],row[k][1]);for(let m=k+1;m<=k+11;m++)ctx.lineTo(row[m][0],row[m][1]);
+  let stop=(n)=>'hsla('+(hue+76*S(tau*n/count+u+f*.42)+32*C(3*tau*n/count-f*.62)-10)+',95%,'+lum+'%,'+Math.min(1,dep*(.61+.57*wt))+')';
+  let grad=ctx.createLinearGradient(row[k][0],row[k][1],row[k+11][0],row[k+11][1]);grad.addColorStop(0,stop(k));grad.addColorStop(1,stop(k+11));
+  ctx.lineWidth=1.26+wt*.96;ctx.strokeStyle=grad;ctx.stroke();
+  if(j%4==0){ctx.lineWidth=11;ctx.strokeStyle=color+dep*.067+')';ctx.stroke()}
+  if(j%5==0){let p=row[k+Math.floor((20*t+j)%10)];ctx.fillStyle=color+(dep+.1)+')';ctx.beginPath();ctx.arc(p[0],p[1],2+dep*.87,0,tau);ctx.fill()}
+ }
+ ctx.restore();
+}
+
+</script>
+<script>
+const $=x=>document.querySelector(x),cv=$('canvas'),ct=cv.getContext('2d'),fields=['loops','hue','speed'];
+if(window.top!==window)document.documentElement.classList.add('embed');
+let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,visible=true,elapsed=0,last=performance.now();
+function sync(){
+ $('#lo').value=$('#loops').value;$('#co').value=$('#hue').value+'°';$('#so').value=$('#speed').value+'×';
+ $('#pause').textContent=playing?'暂停':'播放';$('#tl').style.width=(elapsed%10*10)+'%';
+ draw(ct,elapsed%10,cv.width,cv.height,{loops:+$('#loops').value,hue:+$('#hue').value});
+}
+fields.forEach(k=>$('#'+k).oninput=sync);
+$('#pause').onclick=()=>{playing=!playing;sync()};
+$('#reset').onclick=()=>{fields.forEach((k,i)=>$('#'+k).value=[3,188,1][i]);elapsed=0;sync()};
+$('#save').onclick=()=>{
+ let copy=document.documentElement.cloneNode(true);
+ copy.classList.remove('embed');fields.forEach(k=>copy.querySelector('#'+k).setAttribute('value',$('#'+k).value));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>',copy.outerHTML],{type:'text/html;charset=utf-8'}));
+ a.download='UncleSnail-'+$('#loops').value+'-'+$('#hue').value+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+};
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting}).observe(cv);
+function anim(now){if(visible&&playing&&!document.hidden&&now-last>32){elapsed+=Math.min(.125,(now-last)/1e3)*Number($('#speed').value);sync();last=now}requestAnimationFrame(anim)}
+sync();requestAnimationFrame(anim);
+</script></html>
